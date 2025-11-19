@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catalogue Perruques - Panier</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .product-card img {
+            height: 260px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* PANIER */
+        .cart-box {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 340px;
+            height: 100vh;
+            background: #fff;
+            border-left: 2px solid #ddd;
+            box-shadow: -2px 0 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 9999;
+            display: none;
+        }
+
+        .cart-box.open {
+            display: block;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+
+       
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+ 
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark p-2">
+    <div class="container">
+        <!-- Flèche retour -->
+        <button class="btn btn-outline-light me-2" onclick="history.back()">←</button>
+
+        <a class="navbar-brand fw-bold" href="#">WIG-MODE</a>
+
+        <button class="btn btn-primary cart-btn ms-auto" onclick="toggleCart()">
+            🛒 Panier (<span id="cartCount">0</span>)
+        </button>
+    </div>
+</nav>
+
+
+<!-- CATALOGUE -->
+<section class="container py-5">
+    <h2 class="fw-bold text-center mb-4">Catalogue de Perruques</h2>
+
+    <div class="row g-4"  id="productList">
+
+        <!-- Produit 1 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/b6ca612f8f8742a6862326ae44d7da58.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>Bouclée L14</h5>
+                    <p class="text-muted">Ultra naturelle</p>
+                    <p class="fw-bold">170.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produit 2 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/948d451f3b2981c95d17cfb3b00bde65.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>Perruque RED L13</h5>
+                    <p class="text-muted">Cheveux naturels</p>
+                    <p class="fw-bold">70.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produit 3 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/188e2b38bcfd85a76e42374c8589accd.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>Perruque Bouclée </h5>
+                    <p class="text-muted">Très confortable</p>
+                    <p class="fw-bold">250.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/96ddd9bdc04ad9c99ffcb5b2fbec6df0.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>MIREILLE L10</h5>
+                    <p class="text-muted">Style naturel</p>
+                    <p class="fw-bold">30.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/85a54d19d6192818e17a31e55013011e.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>FRISé L17</h5>
+                    <p class="text-muted">Style naturel</p>
+                    <p class="fw-bold">180.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/68dfa14878d944e569c18f9807599b74.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>RED L11</h5>
+                    <p class="text-muted">Style naturel</p>
+                    <p class="fw-bold">50.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/9a7641db779f980461ad7a62cb8afe8c.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>FRIS2 L9</h5>
+                    <p class="text-muted">Style afro naturel</p>
+                    <p class="fw-bold">40.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+          <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/4ed0c8cd57d8de2b9fa630058df4af34.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>Perruque  Queen</h5>
+                    <p class="text-muted">Style afro naturel</p>
+                    <p class="fw-bold">150.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+          <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/f293c9e8b66807c96816cb0984e00e06.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>BOUCL2E L14</h5>
+                    <p class="text-muted">Style naturel</p>
+                    <p class="fw-bold">130.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+          <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/ee03923956682433bb227ab7a138dfb7.jpg" height="60%" width="50%" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>RED L9</h5>
+                    <p class="text-muted">Style naturel</p>
+                    <p class="fw-bold">40.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+          <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/red8.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5> Queen L15</h5>
+                    <p class="text-muted">Style afro naturel</p>
+                    <p class="fw-bold">50.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+          <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/red7.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>FRONTAL L10</h5>
+                    <p class="text-muted">Style naturel</p>
+                    <p class="fw-bold">20.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+          <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/red6.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>CHIGNOU L12</h5>
+                    <p class="text-muted">Style  naturel</p>
+                    <p class="fw-bold">10.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+          <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/red5.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>Perruque L10</h5>
+                    <p class="text-muted">Style naturel</p>
+                    <p class="fw-bold">50.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+              <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/red4.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>PETIT TETE</h5>
+                    <p class="text-muted">Style naturel</p>
+                    <p class="fw-bold">35.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+                 <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/red3.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>Bouclée mireille L17</h5>
+                    <p class="text-muted">Style naturel</p>
+                    <p class="fw-bold">150.000 FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+                 <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/red2.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>Bouclée L20</h5>
+                    <p class="text-muted">Style  naturel</p>
+                    <p class="fw-bold">180.000FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+                 <!-- Produit 4 -->
+        <div class="col-lg-2">
+            <div class="card product-card shadow-sm">
+                <img src="image/red1.jpg" class="card-img-top" alt="">
+                <div class="card-body text-center">
+                    <h5>Perruque L20</h5>
+                    <p class="text-muted">Style naturel</p>
+                    <p class="fw-bold">170.000FCFA</p>
+                    <button class="btn btn-dark addCart">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="btn btn-success w-100 mt-3" onclick="commanderWhatsapp()">
+    📩 Valider la commande sur WhatsApp
+</button>
+</section>
+
+
+<!-- PANIER -->
+<div class="cart-box" id="cartBox">
+    <h4 class="fw-bold mb-3">🛒 Votre Panier</h4>
+    <div id="cartItems"></div>
+
+    <h5 class="mt-3">Total : <span id="totalPrice">0</span> FCFA</h5>
+
+    <button class="btn btn-dark w-100 mt-3" onclick="clearCart()">Vider le panier</button>
+</div>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
